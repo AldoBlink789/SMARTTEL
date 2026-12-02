@@ -1,0 +1,71 @@
+{
+    "arbol_decision": {
+        "accuracy_train": 0.7683333333333333,
+        "accuracy_test": 0.7466666666666667,
+        "error_train": 0.2316666666666667,
+        "error_test": 0.2533333333333333,
+        "precision_test": 0.5490196078431373,
+        "recall_test": 0.6511627906976745,
+        "f1_test": 0.5957446808510638,
+        "auc_test": 0.7526352966746359,
+        "matriz_confusion": [
+            [
+                168,
+                46
+            ],
+            [
+                30,
+                56
+            ]
+        ]
+    },
+    "gradient_boosting": {
+        "accuracy_train": 0.8133333333333334,
+        "accuracy_test": 0.8366666666666667,
+        "error_train": 0.18666666666666665,
+        "error_test": 0.16333333333333333,
+        "precision_test": 0.8627450980392157,
+        "recall_test": 0.5116279069767442,
+        "f1_test": 0.6423357664233577,
+        "auc_test": 0.8157194088241687,
+        "matriz_confusion": [
+            [
+                207,
+                7
+            ],
+            [
+                42,
+                44
+            ]
+        ]
+    },
+    "arbol_regresion": {
+        "mae_train": 64.92018003012893,
+        "mae_test": 10.229122238670111,
+        "rmse_train": 694.5564147698593,
+        "rmse_test": 21.44496813710357,
+        "r2_test": 0.6079702125871882,
+        "mae_base_test": 57.457642777784336,
+        "r2_base_test": -2.574645890259641,
+        "registros_train": 1159,
+        "registros_test": 292
+    },
+    "kmeans": {
+        "clusters": 5,
+        "silhouette_train": 0.14242527336702845,
+        "silhouette_test": 0.15095592688580559,
+        "distribucion_train": {
+            "0": 505,
+            "1": 165,
+            "2": 236,
+            "3": 7,
+            "4": 287
+        },
+        "distribucion_test": {
+            "0": 116,
+            "1": 43,
+            "2": 73,
+            "4": 68
+        }
+    }
+}

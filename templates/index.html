@@ -1,0 +1,1205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090709">
+    <title>SMARTTEL — Centro de operaciones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="red-mode">
+
+    <!-- INTRO -->
+    <div class="intro" id="intro">
+        <div class="intro-grain"></div>
+        <div class="intro-mark">S<span>/</span>T</div>
+        <p class="eyebrow">SMARTTEL · SISTEMA INTELIGENTE</p>
+        <h1>La conexión<br><em>también observa.</em></h1>
+        <p class="intro-copy">Centro de análisis y operaciones</p>
+        <button class="enter-btn" id="enterBtn">INGRESAR AL SISTEMA <span>↗</span></button>
+        <div class="intro-foot">
+            <span>EST. 2026</span>
+            <span>LIMA · PERÚ</span>
+        </div>
+        <span class="ornament ornament-a">✳</span>
+        <span class="ornament ornament-b">✳</span>
+    </div>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="SMARTTEL inicio">
+            <span class="brand-symbol">S<span>/</span>T</span>
+            <span class="brand-name">SMARTTEL<small>TELECOMUNICACIONES</small></span>
+        </a>
+
+        <div class="topbar-right">
+            <span class="system-status"><i></i> SISTEMA ACTIVO</span>
+
+            <div class="mode-switch">
+                <span>MODE</span>
+                <button class="mode-dot red-dot active" data-mode="red-mode" aria-label="Modo rojo"></button>
+                <button class="mode-dot black-dot" data-mode="black-mode" aria-label="Modo negro"></button>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MENU -->
+    <nav class="drawer" id="drawer" aria-hidden="true">
+        <div class="drawer-top">
+            <span>SMARTTEL / MENU</span>
+            <button id="closeDrawer" aria-label="Cerrar menú">×</button>
+        </div>
+
+        <p class="drawer-caption">CENTRO DE OPERACIONES</p>
+
+        <a href="#inicio"><b>01</b> Inicio <span>↗</span></a>
+        <a href="#indicadores"><b>02</b> Indicadores <span>↗</span></a>
+        <a href="#modelos"><b>03</b> Modelos predictivos <span>↗</span></a>
+        <a href="#clientes"><b>04</b> Clientes <span>↗</span></a>
+        <a href="#prediccion"><b>05</b> Predicción de fuga <span>↗</span></a>
+        <a href="#facturacion"><b>06</b> Facturación <span>↗</span></a>
+        <a href="#segmentacion"><b>07</b> Segmentación K-Means <span>↗</span></a>
+        <a href="#arbol"><b>07</b> Árbol de decisión <span>↗</span></a>
+        <a href="#evaluacion"><b>08</b> Evaluación de modelos <span>↗</span></a>
+        <a href="#asistente"><b>07</b> Asistente virtual <span>↗</span></a>
+
+        <div class="drawer-bottom">SMARTTEL · LIMA 2026</div>
+    </nav>
+
+    <div class="drawer-shade" id="drawerShade"></div>
+
+    <main id="inicio">
+
+        <!-- PORTADA -->
+        <section class="hero section-wrap">
+            <div class="hero-copy">
+                <p class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    INTELIGENCIA DE NEGOCIO / 2026
+                </p>
+
+                <h1>Conectamos<br>datos con <em>decisiones.</em></h1>
+
+                <p class="hero-lead">
+                    Una mirada inteligente al comportamiento de nuestros clientes.
+                    Analizamos, predecimos y mejoramos cada conexión.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="primary-link" href="#indicadores">EXPLORAR PANEL <span>↘</span></a>
+                    <span class="hero-note">OPERACIONES · LIMA, PERÚ</span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-outer"></div>
+                <div class="orbit orbit-inner"></div>
+
+                <div class="art-core">
+                    <span class="core-cross">✳</span>
+                    <strong>ST</strong>
+                    <small>DATA<br>CORE</small>
+                </div>
+
+                <span class="orbit-label label-top">SIGNAL / 001</span>
+                <span class="orbit-label label-bottom">CONNECTED · 24/7</span>
+                <span class="floating-star star-one">✳</span>
+                <span class="floating-star star-two">✧</span>
+                <div class="vertical-word">SMART CONNECTIONS</div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>01 — VISIÓN GENERAL</span>
+                <span>DESLIZA PARA DESCUBRIR <b>↓</b></span>
+            </div>
+        </section>
+
+        <!-- TICKER -->
+        <section class="ticker" aria-label="Servicios">
+            <div class="ticker-track">
+                <span>SMARTER CONNECTIONS ✳</span>
+                <span>DATA THAT CARES ✳</span>
+                <span>SMARTER CONNECTIONS ✳</span>
+                <span>DATA THAT CARES ✳</span>
+                <span>SMARTER CONNECTIONS ✳</span>
+            </div>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="section-wrap dashboard-section" id="indicadores">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / RESUMEN EJECUTIVO</p>
+                    <h2>El pulso del <em>negocio.</em></h2>
+                </div>
+                <span class="section-index">[ OVERVIEW ]</span>
+            </div>
+
+            <div class="metric-grid">
+
+                <article class="metric-card metric-featured">
+                    <div class="metric-top">
+                        <span>BASE DE CLIENTES</span>
+                        <span class="metric-symbol">✳</span>
+                    </div>
+                    <strong id="totalClients">1,500</strong>
+                    <p>Registros analizados</p>
+                    <div class="metric-foot">
+                        <span>DATASET ACTUAL</span>
+                        <span>01 / 04</span>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>RIESGO DE FUGA</span>
+                        <span class="metric-symbol">↗</span>
+                    </div>
+                    <strong id="churnRate">28.7<small>%</small></strong>
+                    <p>Clientes con posible abandono</p>
+                    <div class="metric-foot">
+                        <span>CHURN RATE</span>
+                        <span>02 / 04</span>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>FACTURACIÓN MEDIA</span>
+                        <span class="metric-symbol">⌁</span>
+                    </div>
+                    <strong id="avgBill">S/ 0</strong>
+                    <p>Promedio mensual</p>
+                    <div class="metric-foot">
+                        <span>INGRESO / CLIENTE</span>
+                        <span>03 / 04</span>
+                    </div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-top">
+                        <span>SATISFACCIÓN</span>
+                        <span class="metric-symbol">✧</span>
+                    </div>
+                    <strong id="satisfaction">—</strong>
+                    <p>Promedio de satisfacción</p>
+                    <div class="metric-foot">
+                        <span>EXPERIENCIA</span>
+                        <span>04 / 04</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">COMPORTAMIENTO</p>
+                            <h3>Estado de clientes</h3>
+                        </div>
+                        <span class="panel-tag">CHURN</span>
+                    </div>
+
+                    <div class="chart-holder">
+                        <canvas id="churnChart"></canvas>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-red"></i> En riesgo / abandono</span>
+                        <span><i class="legend-muted"></i> Activos</span>
+                    </div>
+                </article>
+
+                <article class="panel insight-panel">
+                    <p class="eyebrow">LECTURA DEL SISTEMA</p>
+                    <div class="insight-mark">“</div>
+                    <h3>Predecir es<br><em>prevenir.</em></h3>
+                    <p>
+                        Los modelos de aprendizaje automático ayudan a detectar
+                        patrones de abandono y oportunidades para mejorar
+                        la experiencia del cliente.
+                    </p>
+                    <a href="#modelos" class="text-link">CONOCER LOS MODELOS <span>↗</span></a>
+                    <div class="insight-decoration">ST</div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- MODELOS -->
+        <section class="models-section" id="modelos">
+            <div class="section-wrap">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">02 / MACHINE LEARNING</p>
+                        <h2>Cuatro formas de<br><em>leer el futuro.</em></h2>
+                    </div>
+                    <span class="section-index">[ MODELS ]</span>
+                </div>
+
+                <p class="section-intro">
+                    Probamos distintos enfoques para convertir los datos
+                    en información útil. Cada modelo responde a una pregunta
+                    distinta del negocio.
+                </p>
+
+                <div class="model-grid">
+
+                    <article class="model-card">
+                        <span class="model-number">01</span>
+                        <div class="model-icon">⌘</div>
+                        <p class="eyebrow">CLASIFICACIÓN</p>
+                        <h3>Árbol de<br>decisión</h3>
+                        <p>
+                            Identifica clientes con probabilidad de abandonar
+                            el servicio mediante reglas interpretables.
+                        </p>
+                        <div class="model-score">
+                            <span>ACCURACY TEST</span>
+                            <strong id="treeAccuracy">74.67%</strong>
+                        </div>
+                    </article>
+
+                    <article class="model-card model-card-highlight">
+                        <span class="model-number">02</span>
+                        <div class="model-icon">✳</div>
+                        <p class="eyebrow">BOOSTING</p>
+                        <h3>Gradient<br>Boosting</h3>
+                        <p>
+                            Combina múltiples árboles para mejorar
+                            la capacidad predictiva de la clasificación.
+                        </p>
+                        <div class="model-score">
+                            <span>ACCURACY TEST</span>
+                            <strong id="boostAccuracy">83.67%</strong>
+                        </div>
+                    </article>
+
+                    <article class="model-card">
+                        <span class="model-number">03</span>
+                        <div class="model-icon">⌁</div>
+                        <p class="eyebrow">REGRESIÓN</p>
+                        <h3>Árbol de<br>regresión</h3>
+                        <p>
+                            Estima el monto de facturación a partir
+                            de las características de cada cliente.
+                        </p>
+                        <div class="model-score">
+                            <span>MAE TEST</span>
+                            <strong id="regMae">S/ 10.23</strong>
+                        </div>
+                    </article>
+
+                    <article class="model-card">
+                        <span class="model-number">04</span>
+                        <div class="model-icon">◎</div>
+                        <p class="eyebrow">CLUSTERING</p>
+                        <h3>K-Means<br>Clustering</h3>
+                        <p>
+                            Agrupa perfiles de clientes para explorar
+                            segmentos con comportamientos similares.
+                        </p>
+                        <div class="model-score">
+                            <span>SILHOUETTE TEST</span>
+                            <strong id="kmeansScore">0.151</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="model-note">
+                    <span>✳</span>
+                    <p>
+                        Las métricas corresponden a la evaluación del conjunto
+                        de prueba. El rendimiento puede variar según los datos
+                        y el contexto de uso.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CLIENTES -->
+        
+<!-- CLIENTES -->
+<section class="section-wrap clients-section" id="clientes">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">03 / EXPLORADOR DE DATOS</p>
+            <h2>Personas detrás<br>de cada <em>conexión.</em></h2>
+        </div>
+        <span class="section-index">[ CLIENTS ]</span>
+    </div>
+
+    <details class="clients-collapse">
+        <summary class="clients-summary">
+            <span>
+                <strong>BASE DE DATOS DE CLIENTES</strong>
+                <small>Consultar registros y comportamiento de usuarios</small>
+            </span>
+            <span class="collapse-icon">＋</span>
+        </summary>
+
+        <div class="clients-content">
+
+            <div class="client-toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="clientSearch" type="search"
+                           placeholder="Buscar cliente por ID...">
+                </div>
+                <span class="table-count" id="clientCount">
+                    CARGANDO CLIENTES...
+                </span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID CLIENTE</th>
+                            <th>EDAD</th>
+                            <th>PLAN</th>
+                            <th>FACTURACIÓN</th>
+                            <th>ESTADO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientRows">
+                        <tr>
+                            <td colspan="5">Cargando información...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-disclaimer">
+                DATOS DE CLIENTES · INFORMACIÓN CARGADA DESDE LA BASE DE DATOS DEL PROYECTO.
+            </p>
+
+        </div>
+    </details>
+
+</section>
+
+
+        <!-- CLASIFICACIÓN -->
+        <section class="prediction-section" id="prediccion">
+            <div class="section-wrap prediction-layout">
+
+                <div>
+                    <p class="eyebrow">04 / MODELO DE CLASIFICACIÓN</p>
+                    <h2>Una señal puede<br>cambiarlo <em>todo.</em></h2>
+
+                    <p class="section-intro">
+                        Evalúa el riesgo de abandono de un cliente utilizando
+                        el modelo Gradient Boosting entrenado.
+                    </p>
+
+                    <div class="prediction-aside">
+                        PREDICCIÓN DE ABANDONO <span>✳</span>
+                    </div>
+                </div>
+
+                <form class="prediction-form" id="predictionForm">
+
+                    <div class="form-title">
+                        <span>INPUT / CLIENTE</span>
+                        <span>01 — CLASIFICACIÓN</span>
+                    </div>
+
+                    <label>Edad del cliente
+                        <input type="number" name="edad" min="18" max="100" value="30" required>
+                    </label>
+
+                    <label>Departamento
+                        <select name="departamento" required>
+                            <option>Lima</option>
+                            <option>Arequipa</option>
+                            <option>Cusco</option>
+                            <option>Piura</option>
+                            <option>La Libertad</option>
+                            <option>Junín</option>
+                        </select>
+                    </label>
+
+                    <label>Tipo de plan
+                        <select name="tipo_plan" required>
+                            <option>Prepago</option>
+                            <option>Postpago Básico</option>
+                            <option>Postpago Ilimitado</option>
+                        </select>
+                    </label>
+
+                    <label>Método de pago
+                        <select name="metodo_pago" required>
+                            <option>Yape/Plin</option>
+                            <option>Efectivo</option>
+                            <option>Débito automático</option>
+                            <option>Tarjeta</option>
+                        </select>
+                    </label>
+
+                    <label>Consumo de datos (MB)
+                        <input type="number" name="consumo_datos_mb" min="0" value="12000" required>
+                    </label>
+
+                    <label>Minutos de llamadas
+                        <input type="number" name="minutos_llamadas" min="0" value="500" required>
+                    </label>
+
+                    <label>Recargas al mes
+                        <input type="number" name="recargas_mes" min="0" value="3" required>
+                    </label>
+
+                    <label>Monto de factura (S/)
+                        <input type="number" name="monto_factura" min="0" step="0.01" value="69.90" required>
+                    </label>
+
+                    <label>Velocidad (Mbps)
+                        <input type="number" name="velocidad_mbps" min="0" value="50" required>
+                    </label>
+
+                    <label>Caídas de red al mes
+                        <input type="number" name="caidas_red_mes" min="0" value="2" required>
+                    </label>
+
+                    <label>Llamadas a soporte
+                        <input type="number" name="llamadas_soporte" min="0" value="1" required>
+                    </label>
+
+                    <label>Satisfacción (1 a 5)
+                        <input type="number" name="satisfaccion" min="1" max="5" value="4" required>
+                    </label>
+
+                    <button type="submit" class="primary-link submit-prediction">
+                        ANALIZAR CLIENTE <span>↗</span>
+                    </button>
+
+                    <div class="prediction-result" id="predictionResult" aria-live="polite">
+                        <span class="result-placeholder">EL RESULTADO APARECERÁ AQUÍ</span>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- REGRESIÓN -->
+        <section class="prediction-section" id="facturacion">
+            <div class="section-wrap prediction-layout">
+
+                <div>
+                    <p class="eyebrow">05 / MODELO DE REGRESIÓN</p>
+                    <h2>Calculamos el<br>valor de cada <em>conexión.</em></h2>
+
+                    <p class="section-intro">
+                        Estima la factura mensual de un cliente mediante
+                        el árbol de regresión entrenado con los datos
+                        históricos de SMARTTEL.
+                    </p>
+
+                    <div class="prediction-aside">
+                        ESTIMACIÓN DE FACTURACIÓN <span>✳</span>
+                    </div>
+                </div>
+
+                <form class="prediction-form" id="facturaForm">
+
+                    <div class="form-title">
+                        <span>INPUT / CLIENTE</span>
+                        <span>02 — REGRESIÓN</span>
+                    </div>
+
+                    <label>Edad del cliente
+                        <input type="number" name="edad" min="18" max="100" value="30" required>
+                    </label>
+
+                    <label>Departamento
+                        <select name="departamento" required>
+                            <option>Lima</option>
+                            <option>Arequipa</option>
+                            <option>Cusco</option>
+                            <option>Piura</option>
+                            <option>La Libertad</option>
+                            <option>Junín</option>
+                        </select>
+                    </label>
+
+                    <label>Tipo de plan
+                        <select name="tipo_plan" required>
+                            <option>Prepago</option>
+                            <option>Postpago Básico</option>
+                            <option>Postpago Ilimitado</option>
+                        </select>
+                    </label>
+
+                    <label>Método de pago
+                        <select name="metodo_pago" required>
+                            <option>Yape/Plin</option>
+                            <option>Efectivo</option>
+                            <option>Débito automático</option>
+                            <option>Tarjeta</option>
+                        </select>
+                    </label>
+
+                    <label>Consumo de datos (MB)
+                        <input type="number" name="consumo_datos_mb" min="0" value="12000" required>
+                    </label>
+
+                    <label>Minutos de llamadas
+                        <input type="number" name="minutos_llamadas" min="0" value="500" required>
+                    </label>
+
+                    <label>Recargas al mes
+                        <input type="number" name="recargas_mes" min="0" value="3" required>
+                    </label>
+
+                    <label>Velocidad (Mbps)
+                        <input type="number" name="velocidad_mbps" min="0" value="50" required>
+                    </label>
+
+                    <label>Caídas de red al mes
+                        <input type="number" name="caidas_red_mes" min="0" value="2" required>
+                    </label>
+
+                    <label>Llamadas a soporte
+                        <input type="number" name="llamadas_soporte" min="0" value="1" required>
+                    </label>
+
+                    <label>Satisfacción (1 a 5)
+                        <input type="number" name="satisfaccion" min="1" max="5" value="4" required>
+                    </label>
+
+                    <button type="submit" class="primary-link submit-prediction">
+                        ESTIMAR FACTURA <span>↗</span>
+                    </button>
+
+                    <div class="prediction-result" id="facturaResult" aria-live="polite">
+                        <span class="result-placeholder">LA ESTIMACIÓN APARECERÁ AQUÍ</span>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+<!-- SEGMENTACIÓN K-MEANS -->
+<section class="prediction-section" id="segmentacion">
+    <div class="section-wrap prediction-layout">
+
+        <div>
+            <p class="eyebrow">06 / MODELO DE CLUSTERING</p>
+            <h2>Descubre tu<br><em>segmento.</em></h2>
+
+            <p class="section-intro">
+                Identifica a qué grupo pertenece un cliente según
+                sus características de consumo, facturación y satisfacción.
+            </p>
+
+            <div class="prediction-aside">
+                SEGMENTACIÓN DE CLIENTES <span>✳</span>
+            </div>
+        </div>
+
+        <form class="prediction-form" id="segmentForm">
+
+            <div class="form-title">
+                <span>INPUT / CLIENTE</span>
+                <span>03 — K-MEANS</span>
+            </div>
+
+            <label>Edad
+                <input type="number" name="edad" min="18" max="100" value="30" required>
+            </label>
+
+            <label>Consumo de datos (MB)
+                <input type="number" name="consumo_datos_mb" min="0" value="12000" required>
+            </label>
+
+            <label>Minutos de llamadas
+                <input type="number" name="minutos_llamadas" min="0" value="500" required>
+            </label>
+
+            <label>Recargas al mes
+                <input type="number" name="recargas_mes" min="0" value="3" required>
+            </label>
+
+            <label>Monto de factura (S/)
+                <input type="number" name="monto_factura" min="0" step="0.01" value="69.90" required>
+            </label>
+
+            <label>Velocidad (Mbps)
+                <input type="number" name="velocidad_mbps" min="0" value="50" required>
+            </label>
+
+            <label>Caídas de red al mes
+                <input type="number" name="caidas_red_mes" min="0" value="2" required>
+            </label>
+
+            <label>Llamadas a soporte
+                <input type="number" name="llamadas_soporte" min="0" value="1" required>
+            </label>
+
+            <label>Satisfacción (1 a 5)
+                <input type="number" name="satisfaccion" min="1" max="5" value="4" required>
+            </label>
+
+            <button type="submit" class="primary-link submit-prediction">
+                IDENTIFICAR SEGMENTO <span>↗</span>
+            </button>
+
+            <div class="prediction-result" id="segmentResult" aria-live="polite">
+                <span class="result-placeholder">EL SEGMENTO APARECERÁ AQUÍ</span>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+
+<!-- ARBOL DE DECISION -->
+<section class="prediction-section" id="arbol">
+    <div class="section-wrap prediction-layout">
+
+        <div>
+            <p class="eyebrow">07 / MODELO DE CLASIFICACIÓN</p>
+            <h2>Decisiones que<br>revelan <em>patrones.</em></h2>
+
+            <p class="section-intro">
+                Evalúa el posible abandono de un cliente mediante
+                un árbol de decisión entrenado con datos históricos.
+                Sus reglas permiten interpretar las decisiones del modelo.
+            </p>
+
+            <div class="prediction-aside">
+                ANÁLISIS DE ABANDONO <span>✳</span>
+            </div>
+        </div>
+
+        <form class="prediction-form" id="arbolForm">
+
+            <div class="form-title">
+                <span>INPUT / CLIENTE</span>
+                <span>04 — ÁRBOL DE DECISIÓN</span>
+            </div>
+
+            <label>Edad
+                <input type="number" name="edad" min="18" max="100" value="30" required>
+            </label>
+
+            <label>Departamento
+                <select name="departamento">
+                    <option>Lima</option>
+                    <option>Arequipa</option>
+                    <option>Cusco</option>
+                    <option>Piura</option>
+                    <option>La Libertad</option>
+                    <option>Junín</option>
+                </select>
+            </label>
+
+            <label>Tipo de plan
+                <select name="tipo_plan">
+                    <option>Prepago</option>
+                    <option>Postpago Básico</option>
+                    <option>Postpago Ilimitado</option>
+                </select>
+            </label>
+
+            <label>Método de pago
+                <select name="metodo_pago">
+                    <option>Yape/Plin</option>
+                    <option>Efectivo</option>
+                    <option>Débito automático</option>
+                    <option>Tarjeta</option>
+                </select>
+            </label>
+
+            <label>Consumo de datos (MB)
+                <input type="number" name="consumo_datos_mb" min="0" value="12000" required>
+            </label>
+
+            <label>Minutos de llamadas
+                <input type="number" name="minutos_llamadas" min="0" value="500" required>
+            </label>
+
+            <label>Recargas al mes
+                <input type="number" name="recargas_mes" min="0" value="3" required>
+            </label>
+
+            <label>Monto de factura (S/)
+                <input type="number" name="monto_factura" min="0" step="0.01" value="69.90" required>
+            </label>
+
+            <label>Velocidad (Mbps)
+                <input type="number" name="velocidad_mbps" min="0" value="50" required>
+            </label>
+
+            <label>Caídas de red al mes
+                <input type="number" name="caidas_red_mes" min="0" value="2" required>
+            </label>
+
+            <label>Llamadas a soporte
+                <input type="number" name="llamadas_soporte" min="0" value="1" required>
+            </label>
+
+            <label>Satisfacción (1 a 5)
+                <input type="number" name="satisfaccion" min="1" max="5" value="4" required>
+            </label>
+
+            <button type="submit" class="primary-link submit-prediction">
+                EVALUAR CLIENTE <span>↗</span>
+            </button>
+
+            <div class="prediction-result" id="arbolResult" aria-live="polite">
+                <span class="result-placeholder">EL RESULTADO APARECERÁ AQUÍ</span>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<!-- EVALUACION DE MODELOS -->
+<section class="models-section" id="evaluacion">
+    <div class="section-wrap">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">08 / EVALUACIÓN Y VALIDACIÓN</p>
+                <h2>Medimos para<br><em>decidir mejor.</em></h2>
+            </div>
+            <span class="section-index">[ PERFORMANCE ]</span>
+        </div>
+
+        <p class="section-intro">
+            Evaluación del rendimiento de los modelos mediante métricas
+            obtenidas durante el entrenamiento y las pruebas con datos
+            que no participaron en el ajuste.
+        </p>
+
+        <!-- CLASIFICADORES -->
+        <h3 class="evaluation-subtitle">01 — Modelos de clasificación</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MÉTRICA</th>
+                        <th>ÁRBOL DE DECISIÓN</th>
+                        <th>GRADIENT BOOSTING</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Accuracy entrenamiento</td><td>76.83%</td><td>81.33%</td></tr>
+                    <tr><td>Accuracy prueba</td><td>74.67%</td><td>83.67%</td></tr>
+                    <tr><td>Error entrenamiento</td><td>23.17%</td><td>18.67%</td></tr>
+                    <tr><td>Error prueba</td><td>25.33%</td><td>16.33%</td></tr>
+                    <tr><td>Precisión</td><td>54.90%</td><td>86.27%</td></tr>
+                    <tr><td>Recall</td><td>65.12%</td><td>51.16%</td></tr>
+                    <tr><td>F1-score</td><td>59.57%</td><td>64.23%</td></tr>
+                    <tr><td>AUC</td><td>0.753</td><td>0.816</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- REGRESION -->
+        <h3 class="evaluation-subtitle">02 — Modelo de regresión</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MÉTRICA</th>
+                        <th>ENTRENAMIENTO</th>
+                        <th>PRUEBA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>MAE</td><td>64.92</td><td>10.23</td></tr>
+                    <tr><td>RMSE</td><td>694.56</td><td>21.44</td></tr>
+                    <tr><td>R²</td><td>—</td><td>0.608</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="evaluation-note">
+            El MAE de prueba indica un error absoluto promedio aproximado
+            de S/ 10.23 en las estimaciones. El R² de 0.608 indica que el
+            modelo explica aproximadamente el 60.8% de la variabilidad
+            observada en los datos de prueba.
+        </p>
+
+        <!-- CLUSTERING -->
+        <h3 class="evaluation-subtitle">03 — Modelo de clustering</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MÉTRICA</th>
+                        <th>ENTRENAMIENTO</th>
+                        <th>PRUEBA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Número de clusters</td><td>5</td><td>5</td></tr>
+                    <tr><td>Silhouette Score</td><td>0.142</td><td>0.151</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="evaluation-note">
+            Los valores de Silhouette son bajos, por lo que los segmentos
+            presentan una separación limitada. K-Means sirve como análisis
+            exploratorio de perfiles, pero los grupos deben interpretarse
+            con cautela.
+        </p>
+
+        <!-- CARACTERISTICAS -->
+        <h3 class="evaluation-subtitle">04 — Características de los modelos</h3>
+
+        <div class="model-grid">
+
+            <article class="model-card">
+                <span class="model-number">01</span>
+                <p class="eyebrow">CLASIFICACIÓN</p>
+                <h3>Árbol de decisión</h3>
+                <p>
+                    Profundidad máxima: 5.<br>
+                    Mínimo de muestras por hoja: 10.<br>
+                    Ponderación balanceada de clases.
+                </p>
+            </article>
+
+            <article class="model-card model-card-highlight">
+                <span class="model-number">02</span>
+                <p class="eyebrow">BOOSTING</p>
+                <h3>Gradient Boosting</h3>
+                <p>
+                    150 estimadores.<br>
+                    Tasa de aprendizaje: 0.05.<br>
+                    Profundidad máxima: 2.
+                </p>
+            </article>
+
+            <article class="model-card">
+                <span class="model-number">03</span>
+                <p class="eyebrow">REGRESIÓN</p>
+                <h3>Árbol de regresión</h3>
+                <p>
+                    Profundidad máxima: 5.<br>
+                    Mínimo de muestras por hoja: 10.<br>
+                    Transformación logarítmica del objetivo.
+                </p>
+            </article>
+
+            <article class="model-card">
+                <span class="model-number">04</span>
+                <p class="eyebrow">CLUSTERING</p>
+                <h3>K-Means</h3>
+                <p>
+                    5 clusters seleccionados.<br>
+                    Inicializaciones: 10.<br>
+                    Selección mediante Silhouette Score.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- CONCLUSION -->
+        <div class="evaluation-conclusion">
+            <p class="eyebrow">CONCLUSIÓN DEL ANÁLISIS</p>
+            <h3>¿Qué modelo destaca?</h3>
+            <p>
+                Gradient Boosting obtuvo el mejor accuracy de prueba (83.67%)
+                y AUC (0.816), por lo que presenta el mejor rendimiento
+                general de clasificación en esta evaluación. Sin embargo,
+                su recall de 51.16% indica que no detecta a todos los clientes
+                que abandonan el servicio. El árbol de decisión alcanza un
+                recall mayor (65.12%), aunque con menor accuracy.
+            </p>
+            <p>
+                El árbol de regresión ofrece estimaciones con un MAE de
+                S/ 10.23 en prueba, mientras que K-Means permite explorar
+                segmentos de clientes, aunque la separación entre grupos
+                todavía es limitada.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+        <!-- ASISTENTE -->
+        <section class="section-wrap assistant-section" id="asistente">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">06 / ATENCIÓN DIGITAL</p>
+                    <h2>¿En qué podemos<br><em>ayudarte?</em></h2>
+                </div>
+                <span class="section-index">[ ASSISTANT ]</span>
+            </div>
+
+            <div class="assistant-box">
+
+                <div class="assistant-head">
+                    <div class="assistant-avatar">ST<span>✳</span></div>
+
+                    <div>
+                        <strong>Asistente SMARTTEL</strong>
+                        <small><i></i> EN LÍNEA · RESPUESTAS AUTOMÁTICAS</small>
+                    </div>
+
+                    <span class="assistant-code">BOT / 001</span>
+                </div>
+
+                <div class="chat-window" id="chatWindow">
+                    <div class="chat-message bot-message">
+                        Hola. Soy el asistente virtual de SMARTTEL.
+                        Puedo orientarte sobre nuestros planes, pagos,
+                        cobertura y servicios. ¿Qué deseas consultar?
+                    </div>
+                </div>
+
+                <form class="chat-form" id="chatForm">
+                    <input id="chatInput" autocomplete="off" placeholder="Escribe tu consulta..." aria-label="Escribe tu consulta">
+                    <button type="submit" aria-label="Enviar mensaje">↗</button>
+                </form>
+
+                <div class="quick-questions">
+                    <button data-question="¿Qué planes ofrece SMARTTEL?">Planes</button>
+                    <button data-question="¿Cómo puedo pagar mi factura?">Pagos</button>
+                    <button data-question="¿Cómo reviso mi cobertura?">Cobertura</button>
+                    <button data-question="¿Cómo contacto con soporte?">Soporte</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">SMARTTEL<span>✳</span></div>
+
+        <div class="footer-copy">
+            CONECTANDO PERSONAS, IMPULSANDO DECISIONES.<br>
+            PROYECTO ACADÉMICO · LIMA, PERÚ · 2026
+        </div>
+
+        <a href="#inicio">VOLVER ARRIBA ↑</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- CONEXIÓN DEL FORMULARIO DE REGRESIÓN -->
+    <script>
+        const facturaForm = document.getElementById("facturaForm");
+
+        if (facturaForm) {
+            facturaForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const resultado = document.getElementById("facturaResult");
+                const boton = facturaForm.querySelector("button");
+
+                boton.disabled = true;
+                boton.textContent = "CALCULANDO...";
+
+                const datos = Object.fromEntries(
+                    new FormData(facturaForm).entries()
+                );
+
+                const camposNumericos = [
+                    "edad",
+                    "consumo_datos_mb",
+                    "minutos_llamadas",
+                    "recargas_mes",
+                    "velocidad_mbps",
+                    "caidas_red_mes",
+                    "llamadas_soporte",
+                    "satisfaccion"
+                ];
+
+                camposNumericos.forEach(campo => {
+                    datos[campo] = Number(datos[campo]);
+                });
+
+                try {
+                    const respuesta = await fetch("/api/predecir-factura", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(datos)
+                    });
+
+                    const data = await respuesta.json();
+
+                    if (!respuesta.ok) {
+                        throw new Error(
+                            data.error || "No se pudo realizar la estimación."
+                        );
+                    }
+
+                    resultado.innerHTML = `
+                        <div class="prediction-result">
+                            <h3>Factura mensual estimada</h3>
+                            <p style="font-size: 2rem; font-weight: bold;">
+                                S/ ${Number(data.facturacion_estimada).toFixed(2)}
+                            </p>
+                            <small>Modelo utilizado: Árbol de regresión</small>
+                        </div>
+                    `;
+
+                } catch (error) {
+                    resultado.textContent = "Error: " + error.message;
+
+                } finally {
+                    boton.disabled = false;
+                    boton.innerHTML = 'ESTIMAR FACTURA <span>↗</span>';
+                }
+            });
+        }
+    </script>
+
+<script>
+    const segmentForm = document.getElementById("segmentForm");
+
+    if (segmentForm) {
+        segmentForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const resultado = document.getElementById("segmentResult");
+            const boton = segmentForm.querySelector("button");
+
+            boton.disabled = true;
+            boton.textContent = "ANALIZANDO...";
+
+            const datos = Object.fromEntries(
+                new FormData(segmentForm).entries()
+            );
+
+            Object.keys(datos).forEach(campo => {
+                datos[campo] = Number(datos[campo]);
+            });
+
+            try {
+                const respuesta = await fetch("/api/segmentar", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                const data = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(data.error || "No se pudo segmentar el cliente.");
+                }
+
+                resultado.innerHTML = `
+                    <div class="prediction-result">
+                        <h3>Segmento identificado</h3>
+                        <p style="font-size: 2rem; font-weight: bold;">
+                            CLUSTER ${data.cluster}
+                        </p>
+                        <small>Modelo utilizado: K-Means · 5 segmentos</small>
+                    </div>
+                `;
+
+            } catch (error) {
+                resultado.textContent = "Error: " + error.message;
+
+            } finally {
+                boton.disabled = false;
+                boton.innerHTML = 'IDENTIFICAR SEGMENTO <span>↗</span>';
+            }
+        });
+    }
+</script>
+
+<script>
+const arbolForm = document.getElementById("arbolForm");
+
+if (arbolForm) {
+    arbolForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const resultado = document.getElementById("arbolResult");
+        const boton = arbolForm.querySelector("button");
+
+        boton.disabled = true;
+        boton.textContent = "ANALIZANDO...";
+
+        const datos = Object.fromEntries(
+            new FormData(arbolForm).entries()
+        );
+
+        [
+            "edad", "consumo_datos_mb", "minutos_llamadas",
+            "recargas_mes", "monto_factura", "velocidad_mbps",
+            "caidas_red_mes", "llamadas_soporte", "satisfaccion"
+        ].forEach(campo => {
+            datos[campo] = Number(datos[campo]);
+        });
+
+        try {
+            const respuesta = await fetch("/api/predecir-arbol", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(datos)
+            });
+
+            const data = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(data.error || "Error al analizar el cliente.");
+            }
+
+            const porcentaje = Number(data.probabilidad).toFixed(2);
+
+            resultado.innerHTML = `
+                <div class="prediction-result">
+                    <h3>${data.resultado}</h3>
+                    <p style="font-size: 2rem; font-weight: bold;">
+                        ${porcentaje}%
+                    </p>
+                    <small>Probabilidad de abandono</small>
+                    <br>
+                    <small>Modelo: Árbol de decisión</small>
+                </div>
+            `;
+
+        } catch (error) {
+            resultado.textContent = "Error: " + error.message;
+
+        } finally {
+            boton.disabled = false;
+            boton.innerHTML = 'EVALUAR CLIENTE <span>↗</span>';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
